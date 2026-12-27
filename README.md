@@ -24,7 +24,23 @@ To resume registration and email login, set `DEMO_ONLY=false` in `backend/.env` 
 
 Cipher AI is a browser-based assistant with email sign-in, saved conversations, image questions, PDF text extraction and optional web search. The browser runs a React 19 SPA built with Vite. A Python API manages authentication, chat history and calls to external services.
 
-[Hosted frontend](https://nexus-ai-chatbot-ten.vercel.app/) · [API routes](#api-routes) · [Configuration](#configuration) · [Release checks](#release-checks)
+[Deploy on Vercel](#deploy-on-vercel) · [API routes](#api-routes) · [Configuration](#configuration) · [Release checks](#release-checks)
+
+## Deploy on Vercel
+
+Import this repository twice. Keep Vercel system environment variables enabled on both projects.
+Use separate databases and API credentials for production and previews.
+
+1. Set the API project root to `backend` and choose FastAPI. Leave build and output overrides empty. Vercel loads `index.py` and installs the dependencies declared in `pyproject.toml`. No Uvicorn start command is needed.
+2. In the API project's Environment Variables, set `MONGODB_URI`, `MONGODB_DATABASE` if needed, a unique `JWT_SECRET` of at least 32 bytes, `DEMO_ONLY=true`, `GROQ_API_KEY_1` and the supported `GROQ_API_MODEL` and `GROQ_VISION_MODEL` identifiers for your account. Add `TAVILY_API_KEY` for search. See `backend/.env.example` for optional fields. Never upload your local environment file.
+3. Allow the deployment to connect to MongoDB. Deploy and check `GET /api/auth/mode` on the API domain. This tests the app entry point. Demo login also tests database access and index creation.
+4. Set the web project root to `frontend` and choose Vite. Use `npm ci`, `npm run build` and output directory `dist`. Set `VITE_API_BASE_URL` to the deployed API HTTPS origin without `/api`, then deploy.
+5. Set `CORS_ALLOWED_ORIGINS` on the API to a JSON array of exact allowed web origins, for example `["https://your-web-project.vercel.app"]`. Redeploy the API. For a public demo, the production API must be reachable from the visitor's browser. Keep application authentication enabled.
+6. Verify login, streaming, attachments, history and logout on the deployment. After changing domains, update both origin settings and redeploy the affected projects.
+
+Hosted deployments read project variables when `VERCEL=1` outside development. Local runs continue to use `backend/.env`. The web build only needs the public API origin. Never prefix secrets with `VITE_`.
+
+The default Vercel request limit is 4.5 MB including JSON and base64 overhead. The browser sends extracted PDF text and limits images to 3 MiB each. Large chat responses use chunked JSON, while AI replies keep their existing NDJSON stream. Verify both on the deployed runtime.
 
 ## Run locally
 
@@ -79,7 +95,7 @@ After editing the master leaf in `frontend/public/cipher.svg`, run `npm run bran
 
 ## Configuration
 
-[backend/.env.example](backend/.env.example) lists the defaults. Supply credentials in a private `backend/.env` file, including in production. Mount it from your secret store before startup. Process variables can override operational settings such as the port, but cannot supply database credentials, JWT secrets, SMTP login details or API keys. For a new deployment, generate a signing secret locally with `python -c "import secrets; print(secrets.token_urlsafe(48))"`. Keep the result in a private secret store. Sessions signed with a previous key will require a fresh login after rotation.
+[backend/.env.example](backend/.env.example) lists the defaults. Local runs read credentials from a private backend/.env file and accept process overrides for operational settings. Hosted Vercel deployments read only project environment variables. For a new deployment, generate a signing secret locally with `python -c "import secrets; print(secrets.token_urlsafe(48))"`. Keep the result in a private secret store. Sessions signed with a previous key will require a fresh login after rotation.
 
 | Variable in backend/.env | Required | Source or purpose |
 |---|---|---|
@@ -106,7 +122,7 @@ After editing the master leaf in `frontend/public/cipher.svg`, run `npm run bran
 
 Enable exactly one encryption mode. For example, use `smtp.gmail.com` on 587 with TLS true and SSL false, or your Zoho account's SMTP host on 465 with TLS false and SSL true. See [Google app passwords](https://support.google.com/accounts/answer/185833) and [Zoho SMTP settings](https://www.zoho.com/mail/help/zoho-smtp.html). Supply username and password together. Leave both blank only for a relay that explicitly allows anonymous encrypted submission. OAuth-only SMTP servers require a compatible relay. Delivery failures log a stage and exception class without credentials. A successful OTP request acknowledges the request even if delivery fails.
 
-Set `VITE_API_BASE_URL=http://127.0.0.1:8000` in [frontend/.env.example](frontend/.env.example) or the local frontend environment. Supply the origin without the /api suffix. All VITE_ settings are public. On Vercel use `frontend` as the project root, `npm run build` as the build command, and `dist` as output. Set VITE_API_BASE_URL to the public HTTPS backend origin before building. Production builds without this setting use the existing Render origin. Allow the exact frontend URL in CORS_ALLOWED_ORIGINS. The PDF worker is emitted as a versioned asset by Vite.
+Set `VITE_API_BASE_URL=http://127.0.0.1:8000` in [frontend/.env.example](frontend/.env.example) or the local frontend environment. Supply the origin without the /api suffix. All VITE_ settings are public. On Vercel use `frontend` as the project root, `npm run build` as the build command, and `dist` as output. Set VITE_API_BASE_URL to the public HTTPS backend origin before building. Hosted Vercel builds require an HTTPS API origin. Other production builds without this value use the same origin. Allow the exact frontend URL in CORS_ALLOWED_ORIGINS. The PDF worker is emitted as a versioned asset by Vite.
 
 ## Find the code
 

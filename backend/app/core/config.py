@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from typing import Any, Literal
 
@@ -9,6 +10,7 @@ from pydantic_settings import (
     SettingsConfigDict,
 )
 
+ON_VERCEL = os.getenv("VERCEL") == "1" and os.getenv("VERCEL_ENV") != "development"
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 
 
@@ -64,7 +66,6 @@ class Settings(BaseSettings):
         "http://127.0.0.1:5173",
         "http://localhost:5500",
         "http://127.0.0.1:5500",
-        "https://nexus-ai-chatbot-ten.vercel.app",
     ]
 
     @classmethod
@@ -76,6 +77,9 @@ class Settings(BaseSettings):
         dotenv_settings: PydanticBaseSettingsSource,
         file_secret_settings: PydanticBaseSettingsSource,
     ) -> tuple[PydanticBaseSettingsSource, ...]:
+        if ON_VERCEL:
+            # Never use a developer's local file to fill missing deployment secrets.
+            return init_settings, env_settings
         return init_settings, OperationalEnvironment(settings_cls), dotenv_settings
 
     @model_validator(mode="after")

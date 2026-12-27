@@ -1,9 +1,7 @@
 import { readSession } from "../utils/storage";
 const origin = (
-  import.meta.env.VITE_API_BASE_URL ||
-  (import.meta.env.DEV
-    ? "http://127.0.0.1:8000"
-    : "https://nexus-ai-chatbot-pyp1.onrender.com")
+  import.meta.env.VITE_API_BASE_URL?.trim() ||
+  (import.meta.env.DEV ? "http://127.0.0.1:8000" : "")
 ).replace(/\/+$/, "");
 export async function request(
   path,
@@ -38,6 +36,10 @@ export async function request(
     ) {
       window.dispatchEvent(new Event("cipher:expired"));
     }
+    if (res.status === 413)
+      throw new Error(
+        "Message too large. Shorten the text or use a smaller attachment.",
+      );
     if (res.status === 409)
       throw Object.assign(
         new Error(

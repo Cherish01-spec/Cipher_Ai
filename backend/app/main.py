@@ -13,7 +13,7 @@ from starlette.exceptions import HTTPException
 
 from app.api.protocol import handle
 from app.api.routes import auth, chat
-from app.core.config import Settings
+from app.core.config import ON_VERCEL, Settings
 from app.core.cors import dispatch
 from app.core.database import select_database
 from app.core.exceptions import error
@@ -63,6 +63,22 @@ def create_app(
         request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
         response = await dispatch(request, lambda req: handle(req, call_next, config), config)
+        # Vercel limits buffered responses. Preserve the JSON wire format for
+        # image-heavy chats while sending the serialized body in smaller chunks.
+        if (
+            ON_VERCEL
+            and hasattr(response, "body_iterator")
+            and int(response.headers.get("content-length", 0)) > 4_000_000
+        ):
+            del response.headers["content-length"]
+            original = response.body_iterator
+
+            async def chunks() -> AsyncIterator[bytes]:
+                async for part in original:
+                    for offset in range(0, len(part), 65536):
+                        yield part[offset : offset + 65536]
+
+            response.body_iterator = chunks()
         response.headers.update(
             {
                 "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
@@ -86,12 +102,12 @@ if __name__ == "__main__":
             str(item["loc"][0]).upper() for item in exc.errors(include_input=False) if item["loc"]
         }
         raise SystemExit(
-            f"Check {', '.join(sorted(names)) or 'SMTP transport and login settings'} in backend/.env. "
+            f"Check {', '.join(sorted(names)) or 'SMTP transport and login settings'} in the backend configuration. "
             "See backend/.env.example for requirements."
         ) from None
     except SettingsError:
         raise SystemExit(
-            "Invalid settings format. Check backend/.env against backend/.env.example."
+            "Invalid settings format. Check backend configuration against backend/.env.example."
         ) from None
     uvicorn.run(
         create_app(settings),

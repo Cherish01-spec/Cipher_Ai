@@ -1,9 +1,11 @@
 from hashlib import sha256
+from ipaddress import ip_address
 
 from fastapi import APIRouter, HTTPException, Request, Response
 
 from app.api.dependencies import Auth
 from app.api.limits import enforce_limit
+from app.core.config import ON_VERCEL
 from app.core.exceptions import text
 from app.schemas.auth import AuthRequest, Login, UserLookupDto
 from app.services import lease
@@ -17,9 +19,18 @@ def require_mode(service: Auth, *, demo: bool) -> None:
         raise HTTPException(status_code=403)
 
 
-def limit_codes(request: Request, service: Auth, email: str | None = None) -> None:
+def client_key(request: Request) -> str:
     host = request.client.host if request.client else "unknown"
-    enforce_limit(service.db, sha256(host.encode()).hexdigest(), "otp-client", 5)
+    if ON_VERCEL and (forwarded := request.headers.get("x-vercel-forwarded-for")):
+        try:
+            host = str(ip_address(forwarded.split(",", 1)[0].strip()))
+        except ValueError:
+            pass
+    return sha256(host.encode()).hexdigest()
+
+
+def limit_codes(request: Request, service: Auth, email: str | None = None) -> None:
+    enforce_limit(service.db, client_key(request), "otp-client", 5)
     if email:
         key = sha256(email.strip().lower().encode()).hexdigest()
         enforce_limit(service.db, key, "otp-email", 3)
@@ -33,8 +44,7 @@ def mode(service: Auth) -> dict[str, dict[str, bool] | None]:
 @router.post("/demo/login")
 def demo_login(request: Request, service: Auth) -> DemoLogin:
     require_mode(service, demo=True)
-    host = request.client.host if request.client else "unknown"
-    enforce_limit(service.db, sha256(host.encode()).hexdigest(), "demo-login", 20)
+    enforce_limit(service.db, client_key(request), "demo-login", 20)
     return login(service.db, service.settings)
 
 

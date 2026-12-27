@@ -7,6 +7,7 @@ agents/
 /backend/src/main/resources/application.properties
 
 # Vite, npm and browser reports
+.vercel/
 node_modules/
 frontend/dist/
 frontend/.vite/
