@@ -34,39 +34,50 @@
 .landing p {
   line-height: 1.5;
 }
-.landing header {
+.site-header {
   position: fixed;
   inset: 0 0 auto;
-  z-index: 5;
-  border-bottom: 1px solid transparent;
-  transition:
-    background-color 0.3s,
-    border-color 0.3s;
+  z-index: 10;
+  background: linear-gradient(#000d, #0009, transparent);
+  transition: background-color 0.3s;
 }
-.landing.scrolled header,
-.landing header:has(.expanded) {
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(12px);
-  border-color: var(--line);
+.scrolled .site-header,
+.cr-scrolled .site-header,
+.site-header:has(.expanded, .feature-toggle[aria-expanded="true"]) {
+  background-color: #050505;
 }
-.landing header .wrap {
-  height: 60px;
-  width: min(91%, 1750px);
-  gap: clamp(32px, 5vw, 96px);
+.site-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 88%;
+  margin-inline: auto;
+  height: 80px;
+  font-size: 14px;
+  color: #ddd;
 }
-.landing header .brand {
-  height: 27px;
-}
-.landing header .actions {
+.site-bar .actions {
   order: 2;
-  margin-left: auto;
 }
-.landing header .icon {
+.site-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+.site-action svg {
+  width: 18px;
+}
+.site-bar a:is(:hover, :focus-visible, [aria-current]) {
+  color: #b4ddfa;
+}
+.site-header .icon {
   border-radius: 50%;
   color: inherit;
 }
+.site-header nav,
 .landing nav,
-.landing :is(.login-pill, .launch, .explore, .ask) {
+.landing :is(.launch, .explore, .ask) {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -79,29 +90,26 @@
   gap: clamp(18px, 2.5vw, 46px);
 }
 @media (min-width: 850px) {
-  .landing header nav {
+  .site-header nav {
+    gap: clamp(20px, 3.2vw, 62px);
     align-self: stretch;
   }
 }
 @media (min-width: 850px) and (max-width: 1000px) {
-  .landing header .wrap {
-    gap: 22px;
+  .site-bar {
+    width: 94%;
   }
-  .landing header nav {
+  .site-header nav {
     gap: 16px;
     white-space: nowrap;
   }
-  .landing header .login-pill {
-    white-space: nowrap;
-    padding-inline: 15px;
-  }
 }
-.landing nav a,
+:is(.site-header, .landing footer) nav a,
 .landing .credits > a {
   padding: 12px 0;
   position: relative;
 }
-.landing nav a:after,
+:is(.site-header, .landing footer) nav a:after,
 .landing .credits > a:after {
   content: "";
   position: absolute;
@@ -112,20 +120,15 @@
   transform: scaleX(0);
   transition: transform 0.25s;
 }
-.landing nav a:is(:hover, [aria-current]):after,
+:is(.site-header, .landing footer) nav a:is(:hover, [aria-current]):after,
 .landing .credits > a:hover:after {
   transform: scaleX(1);
 }
-.landing :is(.login-pill, .launch) {
+.landing .launch {
   background: var(--paper);
   color: var(--ink);
   padding: 0 19px;
   min-height: 40px;
-}
-.landing .login-pill {
-  background: transparent;
-  color: inherit;
-  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
 }
 .landing .launch,
 .landing .explore {
@@ -136,22 +139,22 @@
 .landing .explore {
   padding: 0 12px;
 }
-.landing :is(.launch, .login-pill, .ask):hover {
+.landing :is(.launch, .ask):hover {
   transform: translateY(-2px);
 }
 .landing .launch:hover {
   background: var(--blue);
 }
-.landing :is(.login-pill, .explore, .icon):hover {
+.landing :is(.explore, .icon):hover {
   background: var(--hover);
 }
-.landing :is(.launch, .login-pill, .explore, .ask) svg {
+.landing :is(.launch, .explore, .ask) svg {
   transition: transform 0.25s;
 }
 .landing .launch:hover svg {
   transform: translateX(3px);
 }
-.landing :is(.login-pill, .ask):hover svg {
+.landing :is(.ask):hover svg {
   transform: translate(2px, -2px);
 }
 .landing .explore:hover svg {
@@ -640,17 +643,20 @@
   }
 }
 @media (max-width: 849px) {
-  .landing header .wrap {
+  .site-bar {
     height: 62px;
+    width: 90%;
     gap: 6px;
   }
-  .landing header .brand {
+  .site-header .brand {
     height: 26px;
   }
-  .landing header nav {
+  .site-header nav {
     display: none;
   }
-  .landing header nav.expanded {
+  .site-header nav.expanded {
+    max-height: calc(100dvh - 62px);
+    overflow-y: auto;
     display: grid;
     position: absolute;
     top: 100%;
@@ -664,12 +670,12 @@
     border-radius: 0 0 18px 18px;
     box-shadow: 0 20px 30px #001a361f;
   }
-  .landing header nav a {
+  .site-header nav a {
     padding: 19px 0;
     border-top: 1px solid var(--line);
     font-size: 17px;
   }
-  .landing header .actions {
+  .site-header .actions {
     gap: 5px;
   }
   .landing .hero {
@@ -747,14 +753,9 @@
   .landing {
     --gutter: 5vw;
   }
-  .landing header .brand {
+  .site-header .brand {
     height: 24px;
   }
-  .landing .login-pill {
-    font-size: 13px;
-    padding-inline: 14px;
-  }
-  .login-pill svg,
   .samples svg,
   .voices svg {
     display: none;
@@ -1051,7 +1052,7 @@
   position: relative;
   z-index: 1;
 }
-.landing header .feature-menu {
+.site-header .feature-menu {
   padding-inline: 5vw;
   grid-template-columns: 24% 1fr;
 }
@@ -1080,7 +1081,7 @@
   .landing :is(.setup, .intro, .dawn-content) {
     padding-top: 60px;
   }
-  .landing header .icon {
+  .site-header .icon {
     min-height: 44px;
   }
   .landing .dawn-content {
@@ -1098,7 +1099,7 @@
   }
 }
 @media (max-width: 359px) {
-  .landing header .brand {
+  .site-header .brand {
     height: 22px;
   }
   .landing .launch,

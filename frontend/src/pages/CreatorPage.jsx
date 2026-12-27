@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ArrowDown, ArrowLeft, ArrowUp } from "lucide-react";
+import { ArrowUpRight, ArrowDown, ArrowUp } from "lucide-react";
 import { usePageReady } from "../components/ui/CipherLoader";
 import { Answer } from "../components/chat/MessageList";
+import Navigation from "../components/landing/Navigation";
 import Brand from "../components/ui/Brand";
 import PortfolioLink from "../components/ui/PortfolioLink";
 import { examples } from "../components/landing/WorkspacePreview";
@@ -10,11 +11,6 @@ import SkyScene from "../components/landing/SkyScene";
 import portrait from "../../assets/creator-portrait.jpg";
 import "../styles/creator.css";
 
-const chapters = [
-  ["story", "Story"],
-  ["work", "Product"],
-  ["system", "Architecture"],
-];
 const notes = [
   "Your browser extracts the text. The assistant can work with the words on the page without storing the original PDF.",
   "A forecast changes by the hour. Turn on web search to bring current information into the conversation.",
@@ -176,14 +172,11 @@ function Architecture() {
 }
 
 function useScenes(root) {
-  const [current, setCurrent] = useState("");
   useEffect(() => {
     const page = root.current;
     const title = document.title;
     document.title = "Cherish Kumar Satpathy · Creator of Cipher AI";
-    const sections = [...page.querySelectorAll("main > section,footer")];
     let frame;
-    let last = "";
     const update = () => {
       frame = 0;
       const progress =
@@ -191,14 +184,6 @@ function useScenes(root) {
         Math.max(1, document.documentElement.scrollHeight - innerHeight);
       page.classList.toggle("cr-scrolled", scrollY > 48);
       page.style.setProperty("--progress", Math.min(1, Math.max(0, progress)));
-      const id =
-        sections.findLast(
-          (el) => el.getBoundingClientRect().top < innerHeight * 0.45,
-        )?.id || "";
-      if (last !== id) {
-        last = id;
-        setCurrent(id);
-      }
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -216,7 +201,6 @@ function useScenes(root) {
       document.title = title;
     };
   }, [root]);
-  return current;
 }
 
 function follow(event) {
@@ -244,29 +228,10 @@ const pointer = { onPointerMove: follow, onPointerLeave: follow };
 export default function CreatorPage() {
   const interactive = usePageReady(true);
   const root = useRef(null);
-  const current = useScenes(root);
+  useScenes(root);
   return (
     <div className="creator" id="creator" ref={root} data-open={interactive}>
-      <header>
-        <a href="/" aria-label="Cipher AI home">
-          <Brand />
-        </a>
-        <nav aria-label="Creator chapters">
-          {chapters.map(([id, name]) => (
-            <a
-              key={id}
-              href={"#" + id}
-              aria-current={current === id ? "location" : undefined}
-            >
-              {name}
-            </a>
-          ))}
-          <PortfolioLink />
-        </nav>
-        <a href="/" className="cr-home">
-          <ArrowLeft /> Home
-        </a>
-      </header>
+      <Navigation creator active="architect" />
       <main>
         <section className="cr-hero" {...pointer}>
           <div className="cr-photo">

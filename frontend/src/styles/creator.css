@@ -24,9 +24,6 @@
 .creator a:hover {
   color: var(--ice);
 }
-.creator header,
-.creator nav,
-.creator header a,
 .cr-track,
 .cr-track button,
 .cr-window,
@@ -40,20 +37,6 @@
   align-items: center;
   gap: 12px;
 }
-.creator header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 10;
-  justify-content: space-between;
-  padding: 18px var(--edge);
-  font-size: 14px;
-  background: linear-gradient(#000d, #0009, transparent);
-}
-.creator.cr-scrolled header {
-  background: #050505;
-}
 .creator header:after {
   content: "";
   position: absolute;
@@ -63,17 +46,11 @@
   transform-origin: left;
   transform: scaleX(var(--progress, 0));
 }
-.creator nav {
-  gap: clamp(20px, 3.2vw, 62px);
-}
-.creator nav a,
-.cr-home,
 .cr-end a {
   position: relative;
   min-height: 44px;
   color: #ddd;
 }
-.creator nav a:after,
 .cr-end a:after {
   content: "";
   height: 1px;
@@ -84,11 +61,8 @@
   transform-origin: left;
   transition: transform 0.3s;
 }
-.creator :is(nav, .cr-end) a:is(:hover, :focus-visible, [aria-current]):after {
+.creator .cr-end a:is(:hover, :focus-visible, [aria-current]):after {
   transform: none;
-}
-.creator nav a[aria-current] {
-  color: var(--ice);
 }
 .creator h2 {
   font-size: clamp(52px, 7.7vw, 146px);
@@ -601,25 +575,6 @@
   }
 }
 @media (max-width: 720px) {
-  .creator header {
-    padding: 10px var(--edge);
-    flex-wrap: wrap;
-    gap: 0;
-    background: linear-gradient(black, #0009 74%, transparent);
-  }
-  .creator header .brand {
-    height: 24px;
-  }
-  .creator nav {
-    order: 3;
-    width: 100%;
-    gap: 0;
-    justify-content: space-between;
-    font-size: 12px;
-  }
-  .creator section {
-    scroll-margin-top: 108px;
-  }
   .cr-hero {
     align-content: end;
     padding-bottom: 106px;

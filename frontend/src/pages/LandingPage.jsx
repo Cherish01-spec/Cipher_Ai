@@ -4,12 +4,12 @@ import {
   ArrowUpRight,
   ArrowRight,
   ArrowDown,
-  Menu,
-  X,
   KeyRound,
   Model,
   MessageSquare,
 } from "../components/ui/Icons";
+import { links, linkTo } from "../components/landing/navigationLinks";
+import Navigation from "../components/landing/Navigation";
 import Brand from "../components/ui/Brand";
 import PortfolioLink from "../components/ui/PortfolioLink";
 import GradientASCII from "../components/landing/GradientASCII";
@@ -19,12 +19,6 @@ import WorkspacePreview, {
 import Personas from "../components/landing/Personas";
 import portrait from "../../assets/creator-portrait.jpg";
 
-const links = [
-  ["features", "Features"],
-  ["models", "AI personas"],
-  ["how-it-works", "How it works"],
-  ["architect", "Developer"],
-];
 const steps = [
   [KeyRound, "Sign in", "Open the login panel and verify your six-digit code."],
   [
@@ -38,154 +32,6 @@ const steps = [
     "Write a prompt or attach a file. Return to the conversation from your chat history.",
   ],
 ];
-
-function linkTo(id) {
-  return id === "architect" ? "/creator" : "#" + id;
-}
-
-function Navigation({ open, active, choose }) {
-  const [expanded, expand] = useState(false);
-  const feature = useRef(null);
-  const [menu, setMenu] = useState(false);
-  const toggle = useRef(null);
-  const header = useRef(null);
-  useEffect(() => {
-    if (!menu && !expanded) return;
-    function closeOutside(e) {
-      if (!header.current.contains(e.target)) setMenu(false);
-      if (!feature.current?.contains(e.target)) expand(false);
-    }
-    function escape(e) {
-      if (e.key === "Escape") {
-        setMenu(false);
-        if (expanded) {
-          expand(false);
-          feature.current.querySelector("button").focus();
-        } else toggle.current.focus();
-      }
-    }
-    document.addEventListener("pointerdown", closeOutside);
-    document.addEventListener("focusin", closeOutside);
-    document.addEventListener("keydown", escape);
-    return () => {
-      document.removeEventListener("pointerdown", closeOutside);
-      document.removeEventListener("focusin", closeOutside);
-      document.removeEventListener("keydown", escape);
-    };
-  }, [menu, expanded]);
-  return (
-    <header
-      ref={header}
-      onPointerLeave={(event) => {
-        if (event.pointerType === "mouse") expand(false);
-      }}
-    >
-      <div className="wrap between">
-        <a
-          href="#top"
-          aria-label="Cipher AI home"
-          onClick={() => setMenu(false)}
-        >
-          <Brand />
-        </a>
-        <div className="actions">
-          <button
-            className="login-pill"
-            onClick={() => {
-              setMenu(false);
-              open();
-            }}
-          >
-            Log in <ArrowUpRight />
-          </button>
-          <button
-            ref={toggle}
-            className="icon mobile"
-            aria-label="Menu"
-            aria-controls="site-links"
-            aria-expanded={menu}
-            onClick={() => setMenu(!menu)}
-          >
-            {menu ? <X /> : <Menu />}
-          </button>
-        </div>
-        <nav
-          id="site-links"
-          aria-label="Main"
-          className={menu ? "expanded" : ""}
-        >
-          {links.map(([id, title]) =>
-            id === "features" ? (
-              <div
-                key={id}
-                className="feature-link"
-                ref={feature}
-                onPointerEnter={(event) => {
-                  if (
-                    event.pointerType === "mouse" &&
-                    matchMedia("(min-width: 850px)").matches
-                  )
-                    expand(true);
-                }}
-              >
-                <a
-                  aria-current={active === id ? "location" : undefined}
-                  href="#features"
-                  onClick={() => {
-                    expand(false);
-                    setMenu(false);
-                  }}
-                >
-                  {title}
-                </a>
-                <button
-                  className="feature-toggle"
-                  aria-expanded={expanded}
-                  aria-controls="feature-examples"
-                  aria-label="Browse examples"
-                  onClick={() => expand(!expanded)}
-                >
-                  <ArrowDown />
-                </button>
-                <div
-                  id="feature-examples"
-                  className="feature-menu"
-                  inert={!expanded}
-                >
-                  <div>Explore the workspace</div>
-                  {examples.map(({ icon: Icon, title, tag }, index) => (
-                    <button
-                      key={tag}
-                      onClick={() => {
-                        choose({ index });
-                        expand(false);
-                        setMenu(false);
-                      }}
-                    >
-                      <Icon />
-                      {title}
-                      <small>{tag}</small>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <a
-                key={id}
-                aria-current={active === id ? "location" : undefined}
-                href={linkTo(id)}
-                onClick={() => setMenu(false)}
-              >
-                {title}
-              </a>
-            ),
-          )}
-          <PortfolioLink onClick={() => setMenu(false)} />
-        </nav>
-      </div>
-    </header>
-  );
-}
 
 function Hero({ open, interactive }) {
   return (
@@ -256,7 +102,10 @@ function Instructions() {
 }
 
 export default function LandingPage() {
-  const [tour, choose] = useState(null);
+  const [tour, choose] = useState(() => {
+    const index = examples.findIndex(({ tag }) => location.hash === "#example-" + encodeURIComponent(tag));
+    return index < 0 ? null : { index };
+  });
   const interactive = usePageReady(true);
   const [active, setActive] = useState("");
   const page = useRef(null);
@@ -312,7 +161,7 @@ export default function LandingPage() {
   }
   return (
     <div className="landing" id="top" ref={page}>
-      <Navigation choose={choose} open={open} active={active} />
+      <Navigation active={active} choose={choose} />
       <main>
         <Hero open={open} interactive={interactive} />
         <WorkspacePreview tour={tour} open={open} />
