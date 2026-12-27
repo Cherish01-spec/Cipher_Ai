@@ -7,7 +7,7 @@ import PortfolioLink from "../components/ui/PortfolioLink";
 import { examples } from "../components/landing/WorkspacePreview";
 import useScrollChapters from "../hooks/useScrollChapters";
 import SkyScene from "../components/landing/SkyScene";
-import portrait from "../../assets/profile.jpg";
+import portrait from "../../assets/creator-portrait.jpg";
 import "../styles/creator.css";
 
 const chapters = [
@@ -274,8 +274,8 @@ export default function CreatorPage() {
               src={portrait}
               alt="Cherish Kumar Satpathy"
               fetchPriority="high"
-              width="2304"
-              height="3045"
+              width="1840"
+              height="3264"
             />
           </div>
           <div className="cr-title">

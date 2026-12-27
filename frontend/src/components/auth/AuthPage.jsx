@@ -1,6 +1,6 @@
 import { usePageReady } from "../ui/CipherLoader";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, LoaderCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, LoaderCircle, ShieldCheck, ShieldAlert, Shield } from "lucide-react";
 import { authApi } from "../../api/authApi";
 import { useAuth } from "../../hooks/useAuth";
 import Brand from "../ui/Brand";
@@ -71,6 +71,13 @@ export default function AuthPage({ otp }) {
     window.addEventListener("keydown", escape);
     return () => window.removeEventListener("keydown", escape);
   }, [otp, challenge]);
+  useEffect(() => {
+    if (!otp || !challenge?.session) return;
+    const timer = setTimeout(() => {
+      if (location.hash === "#otp") signIn(challenge.session);
+    }, 950);
+    return () => clearTimeout(timer);
+  }, [challenge, otp, signIn]);
   function go(next) {
     setStage(next);
     setError("");
@@ -96,9 +103,13 @@ export default function AuthPage({ otp }) {
     const route = location.hash;
     const start = Date.now();
     if (mode.demo) {
+      setChallenge({ demo: true });
+      if (!otp) location.hash = "otp";
       const session = await authApi.loginDemo();
-      if (!session?.token) throw new Error("Could not start the demo session.");
-      if (active.current && location.hash === route) signIn(session);
+      if (!session?.token?.startsWith("visitor."))
+        throw new Error("Could not verify the demo session.");
+      if (active.current && location.hash === "#otp")
+        setChallenge({ demo: true, session });
       return;
     }
     await authApi.requestOtp(email, name);
@@ -151,6 +162,18 @@ export default function AuthPage({ otp }) {
                 <p role="status">Loading sign-in options…</p>
               )}
             </>
+          ) : verifying && challenge.demo ? (
+            <DemoVerification
+              verified={Boolean(challenge.session)}
+              busy={busy}
+              wait={wait}
+              feedback={feedback}
+              retry={() => run(() => issue({}))}
+              back={() => {
+                go("login");
+                location.replace("#login");
+              }}
+            />
           ) : verifying ? (
             <Verification
               key={challenge.until}
@@ -182,6 +205,36 @@ export default function AuthPage({ otp }) {
       </div>
       <BrandPanel />
     </main>
+  );
+}
+
+function DemoVerification({ verified, busy, wait, feedback, retry, back }) {
+  const Icon = verified ? ShieldCheck : busy ? Shield : ShieldAlert;
+  return (
+    <div className="demo-verification">
+      <div role="status" aria-live="polite">
+        <Icon size={42} strokeWidth={1.5} aria-hidden="true" />
+        <h1>{verified ? "Demo verified" : busy ? "Verifying demo access" : "Verification failed"}</h1>
+        <p>
+          {verified
+            ? "Opening the shared workspace?"
+            : busy
+              ? "Cipher AI is checking a one-time code on the server. No code entry needed."
+              : "We couldn?t confirm your demo access."}
+        </p>
+      </div>
+      {feedback}
+      {!busy && !verified && (
+        <button className="primary" disabled={!!wait} onClick={retry}>
+          Try again <ArrowRight />
+        </button>
+      )}
+      {!verified && (
+        <button className="link" onClick={back}>
+          <ArrowLeft size={16} /> Back to login
+        </button>
+      )}
+    </div>
   );
 }
 
