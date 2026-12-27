@@ -190,10 +190,6 @@ export function subjects(g, w, h, t, id, p, light) {
     !p.thumbnail && (w < 600 || (h < 500 && w < 960)) ? 0.6 : 1;
   const { solar, light: level } = p.daylight.current;
   g.save();
-  const quietSnow =
-    (base === "snow" || base === "christmas") &&
-    !p.thumbnail &&
-    !g.canvas.closest(".workspace")?.classList.contains("empty");
   if (base === "neutral") {
     g.restore();
     return;
@@ -269,17 +265,6 @@ export function subjects(g, w, h, t, id, p, light) {
       (s * 754) / 560,
     );
     vapor(g, w, h, t + 20, true, 0.23);
-  }
-  if (quietSnow) {
-    g.globalCompositeOperation = "destination-in";
-    g.globalAlpha = 1;
-    const quiet = g.createLinearGradient(0, 0, w, 0);
-    quiet.addColorStop(0, "#0007");
-    quiet.addColorStop(0.18, "#0002");
-    quiet.addColorStop(0.82, "#0002");
-    quiet.addColorStop(1, "#0007");
-    g.fillStyle = quiet;
-    g.fillRect(0, 0, w, h);
   }
   g.restore();
 }

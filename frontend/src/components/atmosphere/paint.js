@@ -1,6 +1,6 @@
 import { physics, seeded } from "./physics";
 import { thunderstorm, reflection } from "./storm";
-import { geometry, curvature, surface, protectMessages } from "./surface";
+import { geometry, curvature, surface } from "./surface";
 import { pigment } from "./air";
 import { diyas } from "./illustrations";
 import { subjects } from "./subjects";
@@ -216,7 +216,7 @@ export function paint(g, w, h, t, scene, points, empty, flash = 0) {
       cx = p.x * (w + 70) - 35;
     if (scene === themes.night && cy > h * 0.26) continue;
     const edge = min(1, abs(cx / w - 0.5) * 2);
-    const quiet = empty ? 0.38 + 0.62 * edge : 0.055 + 0.87 * edge ** 4;
+    const quiet = empty ? 0.38 + 0.62 * edge : 0.28 + 0.65 * edge;
     const alpha =
       quiet * (0.31 + 0.56 * depth) * (0.8 + 0.2 * cos(phase + t * 0.9));
     if (rain) {
@@ -341,7 +341,6 @@ export function startWeather(canvas, g, id, scene, p, still, field) {
     landscape(g, w, h, t, id, scene, { ...p, rim });
     elapsed += (dt * 100) / p.speed;
     const bolt = lightning?.(g, w, h, elapsed, light);
-    if (!empty) protectMessages(g, w, h);
 
     const breeze = physics.rain.wind * sin(0.45 * t) + 8 * cos(0.19 * t);
     for (const item of points) {

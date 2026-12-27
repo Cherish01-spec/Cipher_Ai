@@ -499,11 +499,15 @@
 .workspace .turns {
   width: min(92%, 768px);
 }
+.workspace .composer,
+.workspace .snow-control {
+  background: transparent;
+}
 .workspace .composer {
   margin-bottom: 0;
 }
 .workspace .prompt-bar__field {
-  box-shadow: 0 6px 30px -15px #0003;
+  box-shadow: none;
 }
 .workspace .prompt-bar__input {
   font-size: 16px;

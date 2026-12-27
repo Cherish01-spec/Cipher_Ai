@@ -21,20 +21,6 @@ export function curvature(x, w, r) {
   const d = max(0, r - min(x, w - x));
   return r - sqrt(max(0, r * r - d * d));
 }
-export function protectMessages(g, w, h) {
-  // Attenuate scenery behind conversation text before painting the interactive rim.
-  g.save();
-  const shade = g.createLinearGradient(0, 0, w, 0);
-  const edge = max(0.09, 0.5 - 380 / w);
-  shade.addColorStop(0, "#000");
-  shade.addColorStop(edge, "#0003");
-  shade.addColorStop(1 - edge, "#0003");
-  shade.addColorStop(1, "#000");
-  g.globalCompositeOperation = "destination-in";
-  g.fillStyle = shade;
-  g.fillRect(0, 0, w, h);
-  g.restore();
-}
 function bead(g, x, y, r, alpha) {
   g.globalAlpha = alpha;
   g.fillStyle = "#7190a577";

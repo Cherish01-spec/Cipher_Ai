@@ -307,7 +307,7 @@ export function startSnow(canvas, ctx, field, id, scene, options, still) {
       const clearance = clamp((rim.y - f.y - 20) / 50, 1);
       const quiet = empty
         ? 0.86 * max(0, 1 - Math.abs(f.y - rim.y + 90) / 100)
-        : 0.87;
+        : 0.62;
       ctx.globalAlpha =
         f.opacity *
         (f.y >= rim.y + rim.h ? clamp((f.y - rim.y - rim.h) / 36, 1) : 1) *

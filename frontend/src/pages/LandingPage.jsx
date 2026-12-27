@@ -17,7 +17,7 @@ import WorkspacePreview, {
   examples,
 } from "../components/landing/WorkspacePreview";
 import Personas from "../components/landing/Personas";
-import portrait from "../../assets/profile.jpg";
+import portrait from "../../assets/creator-portrait.jpg";
 
 const links = [
   ["features", "Features"],
