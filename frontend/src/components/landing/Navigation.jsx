@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowUpRight, ArrowDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ArrowDown, Menu, X } from "lucide-react";
 import Brand from "../ui/Brand";
 import PortfolioLink from "../ui/PortfolioLink";
 import { links, linkTo } from "./navigationLinks";
@@ -54,10 +54,10 @@ export default function Navigation({ creator = false, active, choose }) {
         <div className="actions">
           <a
             className="site-action"
-            href={creator ? "/" : "#login"}
+            href="/#login"
             onClick={() => setMenu(false)}
           >
-            {creator ? <><ArrowLeft /> Home</> : <>Log in <ArrowUpRight /></>}
+            Log in <ArrowUpRight />
           </a>
           <button
             ref={toggle}
@@ -75,6 +75,13 @@ export default function Navigation({ creator = false, active, choose }) {
           aria-label="Main"
           className={menu ? "expanded" : ""}
         >
+          <a
+            href={creator ? "/" : "#top"}
+            aria-current={!creator && !active ? "page" : undefined}
+            onClick={() => setMenu(false)}
+          >
+            Home
+          </a>
           {links.map(([id, title]) =>
             id === "features" ? (
               <div
