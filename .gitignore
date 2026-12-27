@@ -1,0 +1,45 @@
+# Private configuration and local project records
+agents/
+.env
+.env.*
+!.env.example
+# Retired Java configuration previously contained credentials.
+/backend/src/main/resources/application.properties
+
+# Vite, npm and browser reports
+node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+*.log
+npm-debug.log*
+*.tmp
+
+# Python environments, packaging and local tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+backend/dist/
+backend/build/
+
+# Local MongoDB storage and exports
+/backend/data/db/
+/backend/dump/
+*.bson
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db

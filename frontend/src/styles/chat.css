@@ -1,0 +1,490 @@
+.workspace {
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+}
+.workspace main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.workspace header {
+  padding: 12px;
+  gap: 7px;
+  border-bottom: 1px solid transparent;
+}
+.workspace header h2 {
+  flex: 1;
+  font-size: 14px;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 480;
+  letter-spacing: -0.015em;
+}
+.workspace header h2,
+.row span,
+.profile span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workspace select {
+  padding: 9px;
+  font-size: 13px;
+  max-width: 38%;
+  background: transparent;
+  border-color: transparent;
+  cursor: pointer;
+}
+aside .between .brand {
+  margin-right: auto;
+}
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(88%, 274px);
+  flex-shrink: 0;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+  z-index: 3;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition:
+    margin 0.24s,
+    transform 0.24s,
+    visibility 0.24s;
+}
+aside.visible {
+  transform: none;
+  visibility: visible;
+}
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  z-index: 2;
+}
+aside > small {
+  font-size: 12px;
+  margin-left: 8px;
+}
+.history {
+  flex: 1;
+  overflow: auto;
+}
+.row,
+.select-row,
+.profile,
+.copy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text);
+}
+.row,
+.profile {
+  border-radius: 9px;
+  padding: 4px;
+  gap: 0;
+}
+.select-row {
+  min-width: 0;
+  flex: 1;
+  padding: 9px 6px;
+}
+.row .icon {
+  height: 31px;
+  width: 30px;
+}
+.row svg,
+.copy svg {
+  width: 16px;
+  height: 16px;
+}
+.row:hover,
+.row.active,
+.profile:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.profile {
+  border-top: 1px solid var(--line);
+  gap: 10px;
+  text-align: left;
+  padding: 12px 5px;
+}
+.profile span:nth-child(2) {
+  flex: 1;
+}
+.profile small {
+  display: block;
+}
+.profile .tile {
+  border-radius: 50%;
+  background: var(--accent-bg);
+  color: var(--accent-text);
+}
+.history p {
+  padding: 10px;
+  font-size: 13px;
+}
+.feed {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+}
+.scroll {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.down {
+  position: absolute;
+  bottom: 12px;
+  left: calc(50% - 19px);
+  background: var(--hover);
+  border-radius: 50%;
+}
+.welcome {
+  display: flex;
+  min-height: 100%;
+  padding: 38px 20px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  animation: enter 0.3s ease;
+}
+.welcome h1 {
+  font-size: clamp(30px, 4vw, 46px);
+  letter-spacing: -0.055em;
+  font-weight: 580;
+  margin: 16px 0 8px;
+}
+.welcome p {
+  font-size: 15px;
+}
+.turns,
+.composer,
+.chat-error {
+  width: min(92%, 780px);
+  margin: 0 auto;
+}
+.turns {
+  padding: 18px 0 34px;
+}
+.message {
+  padding: 20px 4px;
+  overflow-wrap: anywhere;
+}
+.message .actions {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.message > p,
+.message .markdown p {
+  color: var(--text);
+}
+.reply-plan {
+  --plan-accent: #60a5fa;
+  --plan-strong: #3b82f6;
+  --plan-light: var(--blue);
+  --plan-end: var(--primary);
+  margin-block: 14px 18px;
+}
+.reply-plan button:focus-visible {
+  outline: 2px solid var(--blue);
+}
+.mine p {
+  white-space: pre-wrap;
+}
+.message strong {
+  font-weight: 600;
+}
+.attachment {
+  max-width: min(350px, 100%);
+  max-height: 280px;
+  border-radius: 12px;
+}
+.markdown {
+  line-height: 1.7;
+  overflow-x: auto;
+}
+.markdown > * + * {
+  margin-top: 1em;
+}
+.markdown a {
+  color: var(--blue);
+}
+.markdown table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.markdown td,
+.markdown th {
+  border: 1px solid var(--line);
+  padding: 8px;
+}
+.code {
+  border: 1px solid var(--line);
+  background: #0d1117;
+  color: #e0e6f2;
+  --muted: #b6c2d7;
+  --text: #fff;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.code .between {
+  padding: 6px 14px;
+  background: #161c27;
+}
+pre {
+  overflow: auto;
+  padding: 0 16px;
+}
+.copy {
+  font-size: 12px;
+  padding: 8px 0;
+  color: var(--muted);
+}
+.copy:hover {
+  color: var(--text);
+}
+.chat-error {
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+@media (min-width: 850px) {
+  aside {
+    position: relative;
+    visibility: visible;
+    transform: none;
+  }
+  .scrim {
+    display: none;
+  }
+  .workspace header {
+    padding: 16px 28px;
+  }
+  .row:not(:hover, :focus-within, .active) .icon {
+    opacity: 0;
+  }
+}
+@media (max-height: 570px) {
+  .welcome {
+    padding: 10px;
+  }
+}
+
+.workspace aside {
+  background: color-mix(in srgb, var(--bg) 60%, var(--panel));
+  gap: 12px;
+  padding: 18px 13px;
+}
+.workspace aside .brand {
+  height: 26px;
+}
+.workspace aside .outline {
+  border-radius: 13px;
+  justify-content: flex-start;
+  background: var(--hover);
+  border: none;
+}
+.workspace aside .outline:hover {
+  background: var(--accent-bg);
+}
+.chat-search {
+  background: transparent;
+  padding: 11px 12px;
+  font-size: 14px;
+  border-color: var(--line);
+}
+.history section > small {
+  display: block;
+  margin: 20px 10px 6px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.history .row {
+  padding: 3px 6px;
+}
+.history .row .icon {
+  font-size: 11px;
+}
+.history .active {
+  background: var(--accent-bg);
+}
+.workspace .profile small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.workspace .profile {
+  border-radius: 0;
+  margin-top: auto;
+}
+.workspace .profile .tile {
+  background: var(--primary);
+  color: white;
+}
+.workspace.empty main {
+  justify-content: center;
+}
+.workspace.empty header {
+  margin-bottom: auto;
+}
+.workspace.empty .feed {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+.workspace.empty .composer.prompt-bar {
+  margin-bottom: auto;
+}
+.workspace.empty .welcome {
+  padding: 20px 12px 28px;
+}
+.message {
+  animation: enter 0.22s;
+}
+.message.mine {
+  text-align: right;
+}
+.mine .actions {
+  justify-content: flex-end;
+}
+.mine p {
+  display: inline-block;
+  max-width: 88%;
+  background: var(--hover);
+  border-radius: 22px 22px 5px;
+  padding: 12px 18px;
+  text-align: left;
+  line-height: 1.6;
+}
+.mine img {
+  display: block;
+  margin: 0 0 10px auto;
+}
+.message .actions:last-child {
+  margin-top: 6px;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.dialog-body textarea {
+  width: 100%;
+  min-height: 140px;
+  resize: vertical;
+  background: var(--surface);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.markdown h1 {
+  font-size: 1.48em;
+  letter-spacing: -0.04em;
+}
+.markdown h2 {
+  font-size: 1.28em;
+}
+.markdown h3 {
+  font-size: 1.1em;
+}
+.markdown :is(h1, h2, h3) {
+  line-height: 1.32;
+  margin-bottom: 0.45em;
+}
+.markdown :is(ul, ol) {
+  padding-left: 1.5em;
+}
+.markdown li + li {
+  margin-top: 0.42em;
+}
+.markdown blockquote {
+  border-left: 3px solid var(--blue);
+  margin-inline: 0;
+  padding: 0.65em 1em;
+  background: var(--panel);
+}
+.markdown :not(pre) > code {
+  font-size: 0.9em;
+  background: var(--hover);
+  padding: 0.15em 0.3em;
+  border-radius: 5px;
+}
+.markdown a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.markdown th {
+  background: var(--hover);
+}
+.table-scroll,
+.katex-display {
+  overflow-x: auto;
+}
+.markdown td,
+.markdown th {
+  min-width: 112px;
+  padding: 10px 14px;
+  font-size: 0.94em;
+}
+.code pre {
+  line-height: 1.6;
+  tab-size: 4;
+}
+@media (min-width: 850px) {
+  .workspace.collapsed aside {
+    margin-left: -274px;
+    visibility: hidden;
+  }
+}
+@media (max-width: 849px) {
+  .workspace .desktop {
+    display: none;
+  }
+  .workspace .welcome p {
+    font-size: 14px;
+  }
+  .history .row .icon {
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (max-height: 570px) {
+  .workspace.empty .composer.prompt-bar {
+    margin-bottom: 8px;
+  }
+  .workspace .welcome .brand-symbol,
+  .workspace .welcome p {
+    display: none;
+  }
+}
+
+.markdown th {
+  white-space: nowrap;
+}
+.markdown td {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.pdf-tag {
+  display: block;
+  margin-bottom: 5px;
+}
+.workspace .chat-error {
+  flex-shrink: 0;
+  font-size: 13px;
+}
+.workspace .chat-error .link {
+  white-space: nowrap;
+}

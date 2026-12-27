@@ -1,0 +1,12 @@
+/* No preflight reset. Only Kokonut components use these utilities. */
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" source(none) prefix(tw);
+@source "../components/kokonutui";
+
+/* Keep the registry palette as the default. Each plan can override it. */
+:where(.ai-plan) {
+  --plan-accent: #fb923c;
+  --plan-strong: #f97316;
+  --plan-light: #fdba74;
+  --plan-end: #f43f5e;
+}

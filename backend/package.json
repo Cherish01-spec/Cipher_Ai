@@ -1,0 +1,7 @@
+{
+  "name": "cipher-ai-backend",
+  "private": true,
+  "scripts": {
+    "dev": "node dev.mjs"
+  }
+}

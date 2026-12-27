@@ -1,0 +1,100 @@
+.visitor-avatar {
+  display: block;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.workspace .mine:has(> .visitor-avatar) {
+  position: relative;
+  padding-right: 40px;
+}
+.mine > .visitor-avatar {
+  position: absolute;
+  right: 0;
+  top: 5px;
+}
+.avatar-picker {
+  display: grid;
+  gap: 16px;
+}
+.avatar-picker > .visitor-avatar {
+  margin: auto;
+}
+.avatar-picker fieldset {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  row-gap: 8px;
+  justify-content: space-between;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.avatar-picker legend {
+  font-size: 14px;
+  color: #bbb;
+  margin-bottom: 6px;
+}
+.avatar-picker fieldset button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  position: relative;
+  padding: 4px;
+  border: 2px solid transparent;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.avatar-picker fieldset button:hover {
+  background: #333;
+}
+.avatar-picker fieldset button[aria-pressed="true"] {
+  border-color: #82bcff;
+}
+.avatar-picker button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 1px;
+}
+.avatar-picker fieldset button > svg:last-child:not(:first-child) {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #215dd4;
+  color: white;
+  border-radius: 50%;
+  padding: 2px;
+}
+.avatar-picker > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.avatar-picker > div button {
+  min-height: 40px;
+}
+.avatar-picker > div button:first-child {
+  margin-right: auto;
+  color: #c3c3c3;
+}
+.avatar-picker > div button:hover {
+  text-decoration: underline;
+}
+.avatar-picker > div .primary {
+  width: auto;
+  min-height: 40px;
+  padding: 0 16px;
+}
+.workspace .visitor-offline {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  background: #242424;
+  padding: 8px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+}

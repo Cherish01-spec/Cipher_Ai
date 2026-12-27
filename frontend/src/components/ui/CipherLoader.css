@@ -1,0 +1,252 @@
+.route-content {
+  display: contents;
+}
+.cipher-loader,
+.cipher-recovery {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+  color: #f5f5f5;
+}
+.cipher-recovery {
+  align-content: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+}
+
+.cipher-loader {
+  --ease: cubic-bezier(0.22, 0.76, 0.18, 1);
+  isolation: isolate;
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+/* The leading edge meets the center at the first leaf reveal.
+   The rest of this timeline includes the lockup and a still frame. */
+.cipher-loader::before {
+  content: "";
+  position: absolute;
+  right: 50%;
+  mask-image: linear-gradient(90deg, #000 96%, transparent);
+  width: min(46vw, 640px);
+  height: 34px;
+  background:
+    radial-gradient(ellipse 5% 8% at 98% 50%, white, transparent),
+    radial-gradient(ellipse 76% 1px at 98% 50%, #fffe, transparent),
+    radial-gradient(ellipse 48% 49% at 98% 50%, #ffffff26, transparent);
+  transform-origin: right;
+  animation: cipher-trace 2.63s linear both;
+}
+@keyframes cipher-trace {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateX(-65%) scaleX(0.25);
+  }
+  22% {
+    opacity: 1;
+    transform: translateX(-4%);
+  }
+  28% {
+    opacity: 0.95;
+    transform: translateX(2%);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translateX(2%) scaleX(0.02);
+  }
+}
+.cipher-loader::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(140vw, 1150px);
+  aspect-ratio: 2;
+  background: radial-gradient(ellipse, #171717, transparent 61%);
+  animation: cipher-light 2.48s both;
+}
+@keyframes cipher-light {
+  0%,
+  14% {
+    opacity: 0;
+    transform: scale(0.16, 0.03);
+  }
+  53% {
+    opacity: 0.94;
+    transform: scale(0.68, 0.8);
+  }
+  to {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+}
+.cipher-signature {
+  display: flex;
+  align-items: center;
+  font-size: min(12.3vw, 11vh, 116px);
+  gap: 0.28em;
+}
+.cipher-leaf {
+  position: relative;
+  aspect-ratio: 104/120;
+  height: 1.62em;
+  animation: cipher-settle 0.84s cubic-bezier(0.65, 0, 0.18, 1) 1.25s both;
+}
+.cipher-leaf svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cipher-leaf svg {
+    mask-image: linear-gradient(155deg, transparent 37%, black 58%);
+    mask-size: 100% 300%;
+    animation: cipher-unveil 0.88s cubic-bezier(0.35, 0.05, 0.4, 1) 0.62s both;
+  }
+  .cipher-leaf svg + svg {
+    mask-image: linear-gradient(205deg, transparent 40%, black 60%);
+    animation-delay: 0.3s;
+  }
+}
+@keyframes cipher-unveil {
+  from {
+    mask-position: 0 0;
+    opacity: 0;
+  }
+  to {
+    mask-position: 0 100%;
+    opacity: 1;
+  }
+}
+@keyframes cipher-settle {
+  from {
+    transform: translateX(2.47em) scale(1.38);
+  }
+  to {
+    transform: none;
+  }
+}
+.cipher-leaf::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mask: url("/cipher.svg") center/contain no-repeat;
+  background: linear-gradient(
+      125deg,
+      transparent 44%,
+      #ffffff36 48%,
+      #ffffffa8 50%,
+      transparent 53%
+    )
+    100% center/355% 100%;
+  animation: cipher-reflect 2.9s 1.17s ease-in-out infinite both;
+}
+@keyframes cipher-reflect {
+  from {
+    background-position: 100% center;
+  }
+  32%,
+  100% {
+    background-position: 0 center;
+  }
+}
+.cipher-name {
+  width: 4.66em;
+  white-space: nowrap;
+  font-weight: 610;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-transform: uppercase;
+  animation: cipher-type 0.77s var(--ease) 1.53s both;
+}
+.cipher-name span {
+  display: inline-block;
+  animation: cipher-fade 0.5s 1.56s both;
+}
+.cipher-name span + span {
+  animation-delay: 1.82s;
+}
+@keyframes cipher-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(0.25em);
+    letter-spacing: 0.035em;
+  }
+  to {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+@keyframes cipher-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.cipher-loader[data-stage="exit"] {
+  animation: cipher-exit 0.48s ease-in both;
+}
+.cipher-loader[data-stage="exit"] .cipher-name {
+  animation: cipher-exit 0.25s ease-out both;
+}
+.cipher-loader[data-stage="exit"] .cipher-leaf {
+  animation: cipher-depart 0.35s ease-in both;
+}
+.cipher-loader[data-stage="exit"]::after {
+  animation: cipher-expand 0.46s both;
+}
+@keyframes cipher-expand {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+@keyframes cipher-depart {
+  to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+@keyframes cipher-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.cipher-loader[data-stage="route"]::before,
+.cipher-loader[data-stage="route"]::after {
+  display: none;
+}
+.cipher-loader[data-stage="route"] img {
+  animation: cipher-fade 0.25s 0.35s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cipher-loader::before {
+    animation: cipher-trace 0.7s both !important;
+    visibility: hidden;
+  }
+  .cipher-loader .cipher-leaf,
+  .cipher-loader .cipher-name span {
+    animation: cipher-fade 0.24s ease both !important;
+  }
+  .cipher-loader[data-stage="exit"] {
+    animation: cipher-exit 0.16s ease both !important;
+  }
+  .cipher-leaf::after,
+  .cipher-loader::after {
+    display: none;
+  }
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="120" viewBox="64 31 104 120" role="img" aria-label="Cipher AI">
+  <defs>
+    <linearGradient id="inner" gradientUnits="userSpaceOnUse" x1="128" y1="49" x2="132" y2="119">
+      <stop stop-color="#103790"/>
+      <stop offset=".36" stop-color="#0A3BAE"/>
+      <stop offset=".77" stop-color="#1862D1"/>
+      <stop offset="1" stop-color="#4888EC"/>
+    </linearGradient>
+    <linearGradient id="outer" gradientUnits="userSpaceOnUse" x1="160" y1="32" x2="137" y2="141">
+      <stop stop-color="#1799F4"/>
+      <stop offset=".37" stop-color="#2184ED"/>
+      <stop offset=".72" stop-color="#2563D9"/>
+      <stop offset="1" stop-color="#4167F3"/>
+    </linearGradient>
+    <linearGradient id="left" gradientUnits="userSpaceOnUse" x1="69" y1="68" x2="108" y2="140">
+      <stop stop-color="#1672D8"/>
+      <stop offset=".52" stop-color="#0D47BC"/>
+      <stop offset="1" stop-color="#072A95"/>
+    </linearGradient>
+    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="72" y1="118" x2="110" y2="93">
+      <stop stop-color="#2465DE"/>
+      <stop offset=".51" stop-color="#183FBC"/>
+      <stop offset="1" stop-color="#1862D8"/>
+    </linearGradient>
+  </defs>
+  <g id="tall-leaf">
+    <path fill="url(#inner)" d="M153.8 32.2C146.6 44.4 139.1 46.8 127.1 56.2C115.7 65.1 109.2 78.6 108.6 94.3C113.5 101.5 116.8 109.6 119 119.5C121.7 103.8 128.1 93 138.1 81.9C149.9 68.8 156.5 51.2 153.8 32.2Z"/>
+    <path fill="url(#outer)" d="M153.8 32.2C165.6 54.4 170.4 79.1 161 100.8C155.6 113.5 147.3 121.2 136.8 127.7C131.7 130.9 128.2 135.5 125.2 141.5C123.9 120.2 130.3 101.6 140.6 84.3C150.6 67.6 156.5 51 153.8 32.2Z"/>
+    <path fill="#FFF" opacity=".86" d="M153.8 32.2C156.5 51 150.6 67.6 140.6 84.3C133.6 96.1 129 107.9 126.6 119C128.1 104.1 133.1 93.3 139.2 83C150 65.2 156 50.8 153.8 32.2Z"/>
+  </g>
+  <g id="small-leaf">
+    <path fill="url(#left)" d="M67 68.5Q67.6 65.5 69.6 68.6C76.9 81.3 87.8 84.4 99.2 94.7C113.3 107.4 118.2 130.5 113.7 150.2C108.6 141.9 103 138 93.9 133.2C70.4 120.8 60.5 97.4 67 68.5Z"/>
+    <path fill="url(#fold)" opacity=".72" d="M67 68.5C65.4 89.4 80.7 100.7 94.4 109.5C109.4 119.2 114.7 131.5 113.7 150.2C108.6 141.9 103 138 93.9 133.2C70.4 120.8 60.5 97.4 67 68.5Z"/>
+  </g>
+</svg>

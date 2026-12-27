@@ -1,0 +1,853 @@
+.workspace {
+  --bg: #000;
+  --panel: #191919;
+  --line: #242424;
+  --hover: #1b1b1b;
+  --surface: #141414;
+  --muted: #a1a1aa;
+  --text: #f5f5f5;
+  --control-line: #353535;
+  --side: #101010;
+  --bubble: #222;
+  --accent-bg: #232323;
+  background: var(--bg);
+  color: var(--text);
+  color-scheme: dark;
+}
+/* The native popover sits above the scrolling history and mobile drawer. */
+.conversation-options {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(192px, calc(100vw - 16px));
+  padding: 5px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--control-line);
+  border-radius: 14px;
+  box-shadow:
+    0 10px 35px #0005,
+    0 2px 6px #0002;
+  overflow: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  translate: 0 -3px;
+  transition:
+    opacity 0.12s,
+    translate 0.12s,
+    display 0.12s allow-discrete,
+    overlay 0.12s allow-discrete;
+}
+.conversation-options:popover-open {
+  opacity: 1;
+  translate: none;
+}
+@starting-style {
+  .conversation-options:popover-open {
+    opacity: 0;
+    translate: 0 -3px;
+  }
+}
+.conversation-options button,
+.preferences nav button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 0 11px;
+  min-height: 38px;
+  font-size: 14px;
+  text-align: left;
+  border-radius: 9px;
+  outline-offset: -2px;
+}
+.workspace .conversation-options svg,
+.preferences nav svg,
+.preferences summary svg {
+  width: 17px;
+  height: 17px;
+}
+.conversation-options button:hover,
+.conversation-options button:focus-visible,
+.preferences nav button:hover {
+  background: var(--hover);
+}
+.conversation-options button:last-of-type {
+  margin-top: 5px;
+  position: relative;
+}
+.conversation-options button:last-of-type::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: -3px;
+  border-top: 1px solid var(--control-line);
+}
+.conversation-options [role="alert"] {
+  display: block;
+  padding: 8px;
+  overflow-wrap: anywhere;
+  color: var(--danger);
+}
+.history .row:has(:popover-open) {
+  background: var(--hover);
+}
+.workspace .row:has(:popover-open) .icon {
+  opacity: 1;
+}
+.workspace .history .select-row > svg {
+  width: 13px;
+  color: var(--blue);
+}
+.workspace dialog:has([data-section="delete"]) {
+  width: min(370px, 92vw);
+}
+.workspace [data-section="delete"] {
+  grid-template-columns: 1fr 1fr;
+}
+.workspace [data-section="delete"] :is(p, [role="alert"]) {
+  grid-column: 1/-1;
+}
+.workspace dialog:has(.preferences) {
+  width: min(748px, 94vw);
+  overflow: auto;
+}
+.workspace .dialog-body:has(.preferences) {
+  padding: 0;
+  gap: 0;
+}
+.workspace .dialog-body:has(.preferences) h2 {
+  padding: 21px 58px 19px 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: 19px;
+}
+.preferences {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  height: clamp(240px, calc(88dvh - 72px), 370px);
+  font-size: 14px;
+}
+.preferences nav {
+  padding: 16px 10px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  overflow: auto;
+}
+.preferences nav button {
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.preferences nav [aria-pressed="true"] {
+  background: var(--hover);
+  color: var(--text);
+  font-weight: 550;
+}
+.preferences nav [aria-pressed="true"] svg {
+  color: var(--blue);
+}
+.preferences section {
+  overflow: auto;
+  padding: 24px 28px;
+  scrollbar-width: thin;
+}
+.preferences h3 {
+  font-size: 18px;
+  font-weight: 570;
+  letter-spacing: -0.025em;
+  margin-bottom: 13px;
+}
+.preferences label:not(.instructions) {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--control-line);
+}
+.workspace .preferences select {
+  width: auto;
+  max-width: 176px;
+  padding: 8px 6px;
+  border-color: var(--control-line);
+  font-size: 13px;
+}
+.preferences select:hover {
+  border-color: var(--muted);
+}
+.preferences small {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.preferences .instructions {
+  margin-top: 20px;
+}
+.preferences textarea {
+  padding: 11px;
+  resize: vertical;
+  background: var(--surface);
+  color: inherit;
+  border: 1px solid var(--control-line);
+  border-radius: 10px;
+  line-height: 1.5;
+  min-height: 95px;
+}
+.preferences section > .outline {
+  width: fit-content;
+  font-size: 14px;
+  margin: 16px 0;
+  min-height: 38px;
+}
+.preferences section > p {
+  margin-top: 14px;
+}
+.preferences details summary {
+  padding: 7px 0;
+}
+.preferences summary svg {
+  margin-inline: 4px;
+}
+.preferences kbd {
+  font: inherit;
+  font-size: 12px;
+  color: var(--text);
+  border: 1px solid var(--control-line);
+  padding: 2px 5px;
+  border-radius: 5px;
+}
+@media (max-width: 680px) {
+  .preferences {
+    display: flex;
+    flex-direction: column;
+    height: clamp(260px, calc(88dvh - 76px), 480px);
+  }
+  .preferences nav {
+    flex: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 8px;
+    gap: 3px;
+    border: none;
+  }
+  .preferences nav button {
+    margin: 0;
+    font-size: 13px;
+    gap: 6px;
+    padding: 0 6px;
+  }
+  .preferences section {
+    padding: 18px;
+  }
+  .preferences label:not(.instructions) {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    padding: 12px 0;
+  }
+  .workspace .preferences select {
+    max-width: 100%;
+    font-size: 15px;
+  }
+  .workspace .welcome h1 {
+    font-size: clamp(26px, 7.6vw, 34px);
+    gap: 9px;
+  }
+  .workspace .welcome h1 img {
+    max-height: 30px;
+  }
+}
+@media (pointer: coarse) {
+  .conversation-options button {
+    min-height: 44px;
+  }
+  .workspace .history .row .icon {
+    height: 40px;
+    width: 40px;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .conversation-options {
+    transition: none;
+  }
+}
+
+.workspace .inline-edit:focus-within {
+  box-shadow: 0 0 0 2px var(--blue);
+}
+.workspace .inline-edit textarea:focus-visible {
+  outline: none;
+}
+.workspace .inline-edit .actions {
+  margin-bottom: 0;
+}
+.workspace-options select:focus-visible {
+  outline: 2px solid var(--blue);
+}
+.workspace .prompt-bar__menu[data-kind="at"] .prompt-bar__row {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 0 10px;
+  height: auto;
+  min-height: 58px;
+  padding: 9px 12px;
+}
+.workspace .prompt-bar__menu[data-kind="at"] .prompt-bar__row-icon {
+  grid-row: 1/3;
+}
+.workspace .prompt-bar__menu[data-kind="at"] .prompt-bar__row-desc {
+  grid-column: 2;
+  white-space: normal;
+  line-height: 1.35;
+}
+.workspace .sources a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  background: var(--surface);
+  border-radius: 9px;
+  width: fit-content;
+  max-width: 100%;
+}
+.workspace .sources a:hover {
+  text-decoration: underline;
+}
+.workspace .sources svg {
+  width: 14px;
+}
+.workspace .prompt-bar__field:focus-within {
+  border-color: color-mix(in srgb, var(--blue) 62%, var(--line));
+}
+.workspace .message .actions.tools {
+  gap: 3px;
+  scroll-margin-block: 60px;
+}
+.workspace .tools button {
+  scroll-margin-block: 60px;
+}
+.workspace .down {
+  left: auto;
+  right: 14px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  box-shadow: 0 3px 10px #0002;
+}
+.workspace .turns {
+  padding-bottom: 60px;
+}
+.workspace aside {
+  background: var(--side);
+  padding: 14px 12px 10px;
+  gap: 8px;
+  border-color: var(--line);
+}
+.workspace aside .between {
+  padding: 0 4px 10px 9px;
+}
+.workspace aside .brand {
+  height: 24px;
+}
+.workspace aside .outline,
+.archive-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  padding: 0 12px;
+  min-height: 41px;
+  font-size: 14px;
+  border-radius: 11px;
+  font-weight: 510;
+}
+.workspace aside .outline {
+  background: var(--surface);
+}
+.workspace aside .outline:hover,
+.archive-link:hover,
+.archive-link[aria-pressed="true"] {
+  background: var(--hover);
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  gap: 10px;
+  color: var(--muted);
+  border-radius: 10px;
+}
+.search-box:focus-within,
+.search-box:hover {
+  background: var(--hover);
+}
+.workspace .chat-search {
+  border: none;
+  outline: none;
+  padding-left: 0;
+}
+.workspace input::placeholder {
+  color: var(--muted);
+}
+.workspace .history {
+  padding-block: 4px;
+  scrollbar-width: thin;
+}
+.workspace .history section > small {
+  display: block;
+  margin: 20px 10px 5px;
+  font-weight: 550;
+  font-size: 12px;
+  color: var(--muted);
+}
+.workspace .history .row {
+  padding: 0 4px;
+  min-height: 38px;
+  transition: background-color 0.14s;
+}
+.workspace .history .active {
+  background: #202020;
+  color: var(--text);
+}
+.select-row span {
+  text-align: left;
+}
+.select-row small,
+.workspace-options small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.select-row small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.workspace mark {
+  background: #689aff50;
+  color: inherit;
+}
+.rename {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rename input {
+  flex: 1;
+  padding: 7px;
+  font-size: 14px;
+}
+.workspace .profile {
+  padding: 14px 6px 6px;
+  border-top: 1px solid var(--line);
+}
+.workspace .profile .tile {
+  border-radius: 50%;
+  background: #285ad2;
+}
+.workspace header {
+  padding: 10px 20px;
+  gap: 7px;
+  min-height: 62px;
+}
+.workspace header h2 {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.top-model,
+.share-button {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  border-radius: 11px;
+  padding: 10px;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+  font-weight: 570;
+}
+.share-button {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.top-model:hover,
+.share-button:hover,
+.workspace-options > button:hover {
+  background: var(--hover);
+}
+.top-model svg {
+  color: var(--muted);
+  width: 16px;
+}
+.workspace.empty .welcome {
+  padding: 0 12px 29px;
+}
+.workspace .welcome h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  font-size: clamp(30px, 3.3vw, 42px);
+  letter-spacing: -0.046em;
+  font-weight: 540;
+  margin: 0 0 10px;
+  line-height: 1.2;
+}
+.workspace .welcome p {
+  font-size: 15px;
+}
+
+.workspace .composer,
+.workspace .turns {
+  width: min(92%, 768px);
+}
+.workspace .composer {
+  margin-bottom: 0;
+}
+.workspace .prompt-bar__field {
+  box-shadow: 0 6px 30px -15px #0003;
+}
+.workspace .prompt-bar__input {
+  font-size: 16px;
+}
+.caution {
+  padding: 10px 0 max(10px, env(safe-area-inset-bottom));
+  font-size: 12px;
+  text-align: center;
+}
+.workspace .message {
+  padding: 9px 3px;
+  font-size: 16px;
+}
+.workspace .mine p {
+  background: var(--bubble);
+  border-radius: 21px;
+  padding: 11px 18px;
+  max-width: min(82%, 620px);
+}
+.workspace .message .tools {
+  gap: 2px;
+  margin: 6px 0 0;
+}
+.tools .copy,
+.tools .icon {
+  width: 33px;
+  height: 33px;
+  border-radius: 9px;
+  justify-content: center;
+  position: relative;
+}
+.tools svg {
+  width: 16px;
+  height: 16px;
+}
+.tools .copy:hover,
+.tools button[aria-pressed="true"] {
+  background: var(--hover);
+  color: var(--blue);
+}
+.message.mine .actions:first-child,
+.message.mine .visitor-avatar + .actions {
+  display: none;
+}
+.message .actions:first-child small {
+  font-size: 11px;
+  opacity: 0.75;
+}
+.inline-edit {
+  padding: 14px;
+  background: var(--bubble);
+  border-radius: 20px;
+}
+.inline-edit textarea {
+  width: 100%;
+  resize: vertical;
+  background: transparent;
+  border: none;
+  color: inherit;
+  line-height: 1.55;
+}
+.inline-edit .actions small {
+  margin-right: auto;
+}
+.inline-edit button {
+  min-height: 36px;
+  border-radius: 22px;
+}
+.sources {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 12px 0;
+}
+.sources a {
+  display: block;
+  color: var(--blue);
+  margin-top: 8px;
+}
+.workspace summary {
+  cursor: pointer;
+}
+.workspace .markdown pre {
+  padding: 16px;
+  margin: 0;
+}
+.workspace .markdown .code {
+  background: #111;
+  color: var(--text);
+  border-radius: 15px;
+}
+.workspace .markdown .code .between {
+  background: #1b1b1b;
+  color: white;
+}
+.workspace .markdown .code small,
+.workspace .markdown .code button {
+  color: #d3d9e4;
+}
+.workspace .markdown * + h2 {
+  margin-top: 1.3em;
+}
+.workspace .markdown li > p {
+  margin-block: 0.5em;
+}
+.workspace .markdown input[type="checkbox"] {
+  width: auto;
+}
+.workspace main {
+  background: var(--bg);
+  position: relative;
+  isolation: isolate;
+}
+.workspace .snowfall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.workspace .snow-control {
+  position: relative;
+  width: min(92%, 768px);
+  margin: 44px auto 0;
+  flex: none;
+}
+.workspace.empty .snow-control {
+  margin-top: 18px;
+}
+.workspace .snow-brush {
+  position: absolute;
+  inset: -20px 44px 0 0;
+  touch-action: pan-y pinch-zoom;
+}
+.workspace .snow-control button {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  border-radius: 50%;
+}
+.workspace .snow-control button[aria-pressed="true"] {
+  color: #ededed;
+}
+.workspace .snow-control button:hover {
+  background: var(--hover);
+}
+.workspace .snow-control button:focus-visible {
+  outline: 2px solid var(--blue);
+}
+.workspace dialog::backdrop {
+  background: #000a;
+  backdrop-filter: none;
+}
+.workspace .prompt-bar__row[aria-selected="true"] {
+  color: var(--blue);
+}
+.workspace dialog {
+  width: min(480px, 94vw);
+  max-height: 90dvh;
+}
+.workspace dialog .brand {
+  display: none;
+}
+.workspace dialog h2 {
+  padding-right: 35px;
+  font-size: 21px;
+}
+.workspace .workspace-options {
+  gap: 10px;
+}
+
+.workspace-options > button:not(.primary, .outline) {
+  padding: 10px 12px;
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 10px;
+  border-radius: 9px;
+}
+.workspace-options button span {
+  flex: 1;
+}
+.workspace-options details {
+  padding-block: 12px;
+  font-size: 14px;
+}
+.workspace-options details svg {
+  vertical-align: middle;
+}
+.workspace-options details p {
+  margin-top: 9px;
+}
+.workspace aside .profile span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (min-width: 850px) {
+  .tools .icon,
+  .tools .copy {
+    transition:
+      opacity 0.15s,
+      background-color 0.15s;
+  }
+  .message.mine:not(:hover, :focus-within) .tools {
+    opacity: 0.7;
+  }
+}
+@media (max-width: 849px) {
+  .workspace header {
+    padding: 8px 10px;
+    gap: 1px;
+  }
+  .workspace header h2 {
+    text-align: left;
+    visibility: hidden;
+  }
+  .share-button span {
+    display: none;
+  }
+  .workspace .message {
+    font-size: 15px;
+  }
+  .workspace .message .tools button {
+    width: 38px;
+    height: 38px;
+  }
+  .workspace .dialog-body {
+    padding: 21px;
+  }
+  .workspace .inline-edit .actions {
+    gap: 8px;
+  }
+}
+@media (max-height: 580px) {
+  .workspace.empty .welcome {
+    padding: 6px;
+  }
+  .workspace.empty .welcome h1 {
+    margin: 0;
+    font-size: 24px;
+  }
+}
+.workspace .code {
+  overflow: hidden;
+}
+.workspace .code pre code {
+  padding: 0;
+  background: transparent;
+}
+.workspace .top-model:disabled {
+  opacity: 1;
+}
+.workspace .message .tools .copy:has(svg) {
+  width: auto;
+}
+.workspace .workspace-options[data-section="settings"] {
+  gap: 14px;
+}
+.workspace .prompt-bar__menu {
+  box-shadow: 0 12px 32px -14px #0005;
+}
+.workspace .markdown > :first-child {
+  margin-top: 0;
+}
+.workspace .welcome p {
+  letter-spacing: -0.01em;
+}
+.workspace .inline-edit textarea {
+  padding: 5px 3px;
+}
+.workspace .workspace-options > button:hover {
+  transition: background-color 0.15s;
+}
+.workspace .workspace-options button:focus-visible {
+  outline-offset: 1px;
+}
+.search-box kbd {
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: 11px;
+  border: 1px solid var(--line);
+  padding: 3px 6px;
+  border-radius: 5px;
+  margin-right: 7px;
+}
+.workspace .message .tools {
+  margin-top: 4px;
+}
+.workspace .tools button[title] {
+  font-size: 11px;
+}
+.workspace .tools .copy {
+  width: auto;
+  min-width: 33px;
+  gap: 4px;
+  padding-inline: 7px;
+}
+.workspace .tools button:focus-visible {
+  outline-offset: 0;
+}
+.workspace .reply-plan {
+  color: #f2f4f8;
+}
+
+.workspace .prompt-bar__bar {
+  min-width: 0;
+}
+@media (max-width: 480px) {
+  .workspace .message .tools button {
+    width: 40px;
+    height: 42px;
+  }
+  .workspace .message .actions.tools {
+    gap: 1px;
+  }
+  .workspace .share-button,
+  .workspace header .icon {
+    width: 42px;
+    height: 42px;
+    justify-content: center;
+  }
+  .workspace .history .row {
+    min-height: 44px;
+  }
+  .workspace .inline-edit small {
+    width: 100%;
+    text-align: left;
+  }
+  .workspace .top-model {
+    font-size: 16px;
+  }
+}
+
+.workspace .public-demo {
+  overflow-wrap: anywhere;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 2px 12px 6px;
+}
