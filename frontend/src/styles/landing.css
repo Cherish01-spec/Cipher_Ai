@@ -59,6 +59,31 @@
 .site-bar .actions {
   order: 2;
 }
+.install-app {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 10px;
+  color: inherit;
+  border-radius: 12px;
+}
+.install-app:is(:hover, :focus-visible) {
+  background: #ffffff12;
+  color: #b4ddfa;
+}
+@media (max-width: 1150px) {
+  .install-app span {
+    display: none;
+  }
+}
+@media (max-width: 400px) {
+  .site-bar .site-action svg {
+    display: none;
+  }
+}
 .site-action {
   display: flex;
   align-items: center;

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ArrowDown, Menu, X } from "lucide-react";
+import InstallApp from "./InstallApp";
 import Brand from "../ui/Brand";
 import PortfolioLink from "../ui/PortfolioLink";
 import { links, linkTo } from "./navigationLinks";
@@ -52,6 +53,7 @@ export default function Navigation({ creator = false, active, choose }) {
           <Brand />
         </a>
         <div className="actions">
+          <InstallApp />
           <a
             className="site-action"
             href="/#login"

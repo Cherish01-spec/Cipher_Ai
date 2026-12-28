@@ -1,6 +1,9 @@
 {
   "name": "Cipher AI",
   "short_name": "Cipher AI",
+  "id": "/",
+  "scope": "/",
+  "description": "One AI workspace for research, code and writing.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#090c13",

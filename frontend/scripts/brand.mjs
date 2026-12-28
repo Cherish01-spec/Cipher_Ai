@@ -49,6 +49,31 @@ await writeFile(new URL("horizontal-dark.svg", output), horizontal);
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage();
+  // Social crawlers need a static image, even when the site uses animated artwork.
+  const font = await readFile(new URL(
+    "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+    import.meta.url,
+  ));
+  await page.setViewportSize({ width: 1200, height: 630 });
+  const ribbons = Array.from({ length: 48 }, (_, i) =>
+    `<path d="M-10 ${95 + i * 5} C260 ${180 + i * 12} 190 ${640 - i * 3} 640 ${610 - i * 1.5} S950 ${130 + i * 10} 1210 ${90 + i * 5}"/>`
+  ).join("");
+  await page.setContent(`
+    <style>
+      @font-face {font-family:Inter;src:url(data:font/woff2;base64,${font.toString("base64")})}
+      body {margin:0;background:radial-gradient(ellipse at bottom,#0a3482,#061632 54%,#02050d);color:white;
+        height:100vh;display:grid;place-content:center;justify-items:center;text-align:center}
+      .sky {position:absolute;inset:0;z-index:-1}
+      p {font:500 46px/1.16 Inter;letter-spacing:-2px;margin:36px 0 66px}
+    </style>
+    <svg class="sky" width="1200" height="630" fill="none" stroke="#479cff" stroke-opacity=".38">
+      ${ribbons}
+    </svg>
+    <img width="510" src="data:image/svg+xml;base64,${Buffer.from(horizontal).toString("base64")}">
+    <p>One AI workspace for<br>research, code and writing.</p>
+  `);
+  await page.evaluate(() => document.fonts.ready);
+  await writeFile(new URL("share.png", output), await page.screenshot());
   for (const [source, name, sizes] of [
     [master, "favicon", [16, 32]],
     [icon, "icon", [180, 192, 512]],
